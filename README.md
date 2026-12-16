@@ -7,10 +7,14 @@ Personal website, served by GitHub Pages from `main` (root). Plain HTML, CSS and
 - `css/style.css` one stylesheet; dark (black, white text) is the default, light (white, black text) via the toggle. One text colour
   per theme: hierarchy comes from size and weight only. Font: Besley, served from `assets/font/` (OFL, licence beside it)
 - `js/site.js` theme toggle, timeline, cards that open on hover, tap or Enter, enlarged figures (reduced motion respected)
-- `data/timeline.json` one entry per line: `date`, `sort`, `title` (a headline), `logos` (files in `assets/logo/`; `fill` or `cover`
+- `data/timeline.json` one entry per line: `level` (1 = highlight, figure and headline either side of the spine; none = box; 3 = one line
+  with a small logo), `date`, `sort`, `title` (a headline), `logos` (files in `assets/logo/`; `fill` or `cover`
   change how they sit), `mark` (text instead of a logo), and what opens: `full`, `venue`, `org`, `text`, `img`, `zoom`, `credit`
 - Cache busting: the pages load `css/style.css?v=N` and `js/site.js?v=N`. GitHub Pages caches for 10 minutes and browsers longer; bump N
-  in all four pages whenever the CSS or JS changes (`sed -i 's/?v=14/?v=15/' *.html`).
+  in all four pages whenever the CSS or JS changes (`sed -i 's/?v=22/?v=23/' *.html`).
+- `assets/logo/dark/` versions of the logos for the black theme (dark lettering turned white, paper removed), used by the one-line timeline
+  entries, the highlights and the moving line of collaborators at the foot of `research.html`. A new logo there needs both versions
+  (`DARK` / `ASIS` in `js/site.js` say which files have one)
 - `assets/cv/` a copy of the one-page CV from writing-room
 
 Image sources: header, vortex street behind Rishiri Island, NASA (public domain, turned 90 degrees). Paper figures from the arXiv sources of

@@ -95,6 +95,40 @@ h4{margin:2px 0 1px;font-size:1.1rem;line-height:1.22;font-weight:800;text-wrap:
 .year-mark{position:relative;text-align:center;margin:22px 0 18px;font-weight:800;font-size:1.5rem}
 .year-mark span{background:var(--bg);padding:6px 14px;position:relative}
 .credit{color:var(--muted);font-size:.9rem;margin:0}
+/* three levels: .l1 highlight (figure and headline either side of the spine), .l2 box, .l3 one line with a small logo */
+.l1 .tl-card,.l3 .tl-card{background:none;border:0;padding:0;display:block}
+.l1 .tl-fig{margin:0}.l1 .zoom{padding:12px}.l1 .zoom img{max-height:340px}
+.l1 h4{font-size:1.7rem;line-height:1.12;margin:4px 0 6px}.l1 .tl-line{font-size:1rem;margin:0 0 4px}.l1 .tl-when{font-size:.9rem}
+.mono{filter:brightness(0) invert(1)}
+.logos{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}.logos img{width:auto;max-width:none}
+.l1 .logos{margin-bottom:12px}.l1 .logos img{height:30px}.l1 .logos .argonne{height:58px;margin-left:-12px}.l1 .logos .neurips{height:52px}.l1 .logos .naturecomms{height:42px}.l1 .logos .coreweave,.l1 .logos .physicsx{height:24px}
+.l3 .tl-card{display:flex;align-items:center;gap:12px}.l3 .tl-main{flex:0 1 auto;min-width:0}.l3 .logos{order:1;flex:none}.l3 .logos img{height:40px}.l3 .logos .nvidia{height:18px}.l3 .logos .zeus{height:26px}.l3 .logos .mines-psl{height:36px}.l3 .logos .nypost{height:40px;border-radius:4px}.l3 .logos .gtc{height:36px}.l3 .logos .ncp-agentic{height:84px}.l3 .logos .x,.l3 .logos .nal,.l3 .logos .diat,.l3 .logos .pune{height:52px}
+.l3 h4{font-size:1rem;font-weight:600;line-height:1.35}.l3 .tl-line{margin:0}
+.l1 .tl-more,.l3 .tl-more{top:calc(100% + 8px);left:-14px;right:-14px;border-top:1px solid var(--accent);border-radius:var(--radius);text-align:left}
+.l1 .tl-card.open,.l1 .tl-card:hover,.l3 .tl-card.open,.l3 .tl-card:hover{transform:none;box-shadow:none}
+@media (min-width:901px){
+.l1{width:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 60px;align-items:center}
+.tl-item.l1,.l1+.tl-item.l1{margin:40px 0 44px}.l1 .tl-dot{left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}
+.flip .tl-fig{order:2}.flip .tl-card{text-align:right}.flip .logos,.flip .plinks{justify-content:flex-end}.flip .logos .argonne{margin:0 -12px 0 0}
+.tl-item.l3,.l3+.tl-item:not(.l1),.l1+.tl-item:not(.l1){margin-top:0}
+.l3 .tl-dot{width:8px;height:8px;top:50%;margin:-4px 2px 0}
+.l3.left .tl-card{flex-direction:row-reverse;justify-content:flex-start;text-align:right}.l3.left .plinks{justify-content:flex-end}
+}
+/* moving line of collaborators, at the foot of the research page. assets/logo/dark/ holds the versions for the black theme. A wrapped,
+   still row without scripts or with reduced motion; js/site.js adds .run and the copies that make the loop seamless (--n sets) */
+.collab{margin-top:-40px;padding-bottom:64px}
+.collab-note{max-width:calc(var(--maxw) + 80px);margin:10px auto 0;padding:0 40px}
+.collab-band{overflow:hidden}
+.run .collab-band{-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+.on-light,:root[data-theme="light"] .on-dark{display:none}:root[data-theme="light"] .on-light{display:block}
+.collab ul{list-style:none;margin:0;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 60px}
+.collab li{flex:none;height:78px;display:grid;place-items:center}
+.collab li img{max-width:none}
+.run .collab-track{display:flex;width:max-content;animation:collab var(--t,70s) linear infinite}
+.run .collab-track ul{flex:none;flex-wrap:nowrap;gap:0;padding:20px 0}
+.run .collab-track li{margin-right:72px}
+.run.paused .collab-track{animation-play-state:paused}
+@keyframes collab{to{transform:translate3d(calc(-100% / var(--n,2)),0,0)}}
 /* enlarged figure */
 .lightbox{border:0;padding:20px;margin:auto;width:min(1400px,96vw);max-width:none;max-height:94vh;background:#fff;color:#1a2024;border-radius:var(--radius)}
 .lightbox::backdrop{background:rgba(5,7,10,.86)}
@@ -125,9 +159,11 @@ ol.pubs .t{display:block;color:var(--text);font-weight:600;font-size:1.14rem;lin
   .has-more:hover{transform:scale(1.05);border-color:var(--accent);box-shadow:var(--shadow);z-index:7;transition-delay:.09s}
   .has-more:hover .tl-more{visibility:visible;opacity:1;transition:opacity .2s .09s,visibility 0s .09s}
   .nav a:hover{background:var(--card)}.icons a:hover{color:var(--accent)}.theme-btn:hover{border-color:var(--accent)}
+  .run .collab-band:hover .collab-track{animation-play-state:paused}
   .btn:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
 }
-@media (max-width:1180px){.intro{left:20px;top:18px;width:min(370px,50%);padding:16px 18px 18px}.intro h1{font-size:1.4rem}.intro .title-line{font-size:1.02rem;margin-bottom:.35rem}.intro p{font-size:.93rem}.intro .links{margin-top:.8rem}.intro .btn{padding:7px 14px;font-size:.95rem}.plate-logo b{font-size:1.02rem}.wrap{padding-left:28px;padding-right:28px}.tl-card:has(.plate-logo){grid-template-columns:120px minmax(0,1fr)}.plate-logo{padding:9px 10px}/* phone and small tablet */
+@media (max-width:1180px){.intro{left:20px;top:18px;width:min(370px,50%);padding:16px 18px 18px}.intro h1{font-size:1.4rem}.intro .title-line{font-size:1.02rem;margin-bottom:.35rem}.intro p{font-size:.93rem}.intro .links{margin-top:.8rem}.intro .btn{padding:7px 14px;font-size:.95rem}.plate-logo b{font-size:1.02rem}.wrap{padding-left:28px;padding-right:28px}.tl-card:has(.plate-logo){grid-template-columns:120px minmax(0,1fr)}.plate-logo{padding:9px 10px}.l1 h4{font-size:1.4rem}.l1 .logos .coreweave,.l1 .logos .physicsx{height:20px}}
+/* phone and small tablet */
 @media (max-width:900px){
   body{font-size:16.5px}
   .sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:14px 20px 8px}
@@ -149,6 +185,8 @@ ol.pubs .t{display:block;color:var(--text);font-weight:600;font-size:1.14rem;lin
   .grid{grid-template-columns:minmax(0,1fr)}.shelf .plate{height:230px}
   ol.pubs li{padding-left:2rem}.dated li{grid-template-columns:1fr;gap:2px}
   .lightbox{padding:12px}
+  .l1 .tl-more,.l3 .tl-more{border:0}.l1{padding:14px 0 20px}.l1 .tl-card{margin-top:14px}.l1 .zoom{padding:8px}.l3 .tl-card{display:grid;grid-template-columns:fit-content(calc(100% - 100px)) auto;justify-content:start;gap:0 12px;padding:2px 0}.l3 .tl-more{grid-column:1/-1;order:2}.l3 .logos .ncp-agentic{height:76px}.l3 .logos .gtc{height:34px}.l3 .logos img{height:34px}.l3 .logos .nvidia{height:15px}.l3 .logos .mines-psl{height:30px}.l3 .logos .zeus{height:20px}.l3 .tl-dot{width:8px!important;height:8px!important;margin:0 2px;top:12px!important}
+  .collab{margin-top:-24px;padding-bottom:40px}.collab-note{padding:0 20px}.collab ul{gap:18px 36px;padding:20px}.collab li{height:62px}.collab li img{zoom:.78}.run .collab-track li{margin-right:48px}
 }
 @media (max-width:420px){.nav{gap:0}.nav a{font-size:.83rem;padding:13px 4px}.plate-logo b{font-size:.84rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tl-item{transition:none;opacity:1;transform:none}.tl-card,.tl-card.open,.has-more:hover,.btn,.theme-btn,.tl-more,.open .tl-more,.has-more:hover .tl-more{transform:none;transition:none}}
