@@ -2,12 +2,20 @@
 
 Personal website, served by GitHub Pages from `main` (root). Plain HTML, CSS and a little JavaScript, no build step.
 
-- `index.html` home: intro card over a header band, then the scroll-revealed timeline built from `data/timeline.json`
-- `research.html`, `publications.html`, `talks.html`: the themed shelves, the full publication list, talks / honors / news
-- `css/style.css` one stylesheet; dark theme is the default, light via the toggle (`data-theme`, remembered in localStorage)
-- `js/site.js` theme toggle, timeline rendering, IntersectionObserver reveal, scroll-linked figure focus, lightbox (reduced motion respected; degrades to static)
-- Cache busting: the pages load `css/style.css?v=N` and `js/site.js?v=N`. GitHub Pages caches for 10 minutes and browsers longer; bump N in all four pages whenever the CSS or JS changes (`sed -i 's/?v=3/?v=4/' *.html`).
-- `assets/img/` web-sized figures from my papers; `assets/cv/` a copy of the one-page CV from writing-room
+- `index.html` home: header photograph with the intro card, then the timeline built from `data/timeline.json`
+- `research.html`, `publications.html`, `talks.html`: the research cards, the full publication list, talks / honors / news
+- `css/style.css` one stylesheet; dark (black, white text) is the default, light (white, black text) via the toggle. One text colour
+  per theme: hierarchy comes from size and weight only. Font: Besley, served from `assets/font/` (OFL, licence beside it)
+- `js/site.js` theme toggle, timeline, cards that open on hover, tap or Enter, enlarged figures (reduced motion respected)
+- `data/timeline.json` one entry per line: `date`, `sort`, `title` (a headline), `logos` (files in `assets/logo/`; `fill` or `cover`
+  change how they sit), `mark` (text instead of a logo), and what opens: `full`, `venue`, `org`, `text`, `img`, `zoom`, `credit`
+- Cache busting: the pages load `css/style.css?v=N` and `js/site.js?v=N`. GitHub Pages caches for 10 minutes and browsers longer; bump N
+  in all four pages whenever the CSS or JS changes (`sed -i 's/?v=14/?v=15/' *.html`).
+- `assets/cv/` a copy of the one-page CV from writing-room
+
+Image sources: header, vortex street behind Rishiri Island, NASA (public domain, turned 90 degrees). Paper figures from the arXiv sources of
+2605.14022, 2506.00214 (city figure adapted from Lim et al. 2022, CC BY 4.0), 2605.05586, 2604.09584, 2511.04641; quenching figure from
+hal-04750779; geometries, model diagram and wire-coil render from the APS DFD 2026 deck; rig photographs A.V. Logos belong to their owners.
 
 Linked into `writing-room` as the submodule `personal/website/`: edit, commit and push here first, then bump the
 pointer in writing-room (see writing-room's README, section "Submodules"). Content facts come from

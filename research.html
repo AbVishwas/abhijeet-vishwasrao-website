@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research - Abhijeet Vishwasrao</title>
   <meta name="description" content="Abhijeet Vishwasrao, PhD researcher at the University of Michigan: generative AI and foundation models for physics simulations.">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <script src="js/site.js?v=3"></script>
+  <link rel="preload" href="assets/font/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=14">
+  <script src="js/site.js?v=14"></script>
 </head>
 <body>
 <aside class="sidebar">
-  <div class="brand">Abhijeet Vishwasrao<small>Generative AI for physics simulations</small></div>
+  <div class="brand">Abhijeet Vishwasrao<small>Foundation models for physics</small></div>
   <nav class="nav" aria-label="Site">
     <a href="index.html">Home</a>
     <a href="research.html" aria-current="page">Research</a>
     <a href="publications.html">Publications</a>
     <a href="talks.html">Talks &amp; news</a>
-    <a href="assets/cv/Abhijeet-Vishwasrao-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <a href="assets/cv/Abhijeet-Vishwasrao-CV.pdf" target="_blank" rel="noopener">CV<span class="pdf"> (PDF)</span></a>
     <a href="#" class="soon" aria-disabled="true">Beyond research</a>
   </nav>
   <div class="foot">
@@ -33,16 +34,28 @@
 
 <div class="wrap">
 <h1>Research</h1>
-<p>Four themes, all on the same question: how to make high-fidelity physics simulation cheap enough to use inside design loops and scientific exploration, without losing the physics that matters.</p>
+<p>Several themes, all on the same question: how to make high-fidelity physics simulation cheap enough to use inside design loops and scientific exploration, without losing the physics that matters.</p>
+<p>I build generative and foundation models for physics simulations: diffusion models, flow matching,
+    JEPA latent predictors, and LLM-agent systems that run and analyze simulations on their own, to shorten
+    engineering design cycles and speed up scientific discovery. I generate terabyte-scale datasets with open-source
+    CFD solvers to train 100M+ parameter models on multi-GPU HPC clusters, and have published in Nature Communications,
+    NeurIPS and the Journal of Fluid Mechanics.</p>
+<p>PhD at the University of Michigan with Prof. Ricardo Vinuesa (expected May 2027), previously KTH as a
+    Marie Sklodowska-Curie fellow. Collaborations with NVIDIA, RTX, CoreWeave and PhysicsX, with Stanford, the University of
+    Washington and Caltech, and with Argonne National Laboratory.</p>
 <div class="grid">
-  <div class="shelf"><h3>Sensing and reconstruction</h3><p>Diffusion priors that reconstruct full turbulent fields from a handful of sensors, and tell you where the sensors should go.</p>
+<div class="shelf"><button type="button" class="plate zoom" data-title="Diff-SPORT" data-credit="Adapted from Lim et al., Experiments in Fluids 63, 92 (2022), CC BY 4.0." aria-label="Enlarge figure: Pollutant concentration over a scale model of the Beijing Haidian neighbourhood"><img src="assets/img/fig-diffsport-city.webp" width="1600" height="922" alt="Pollutant concentration over a scale model of the Beijing Haidian neighbourhood"></button><p class="credit">Adapted from Lim et al., Experiments in Fluids 63, 92 (2022), CC BY 4.0.</p><h3>Sensing and reconstruction</h3><p class="sub">Diff-SPORT</p><p>Diffusion priors that reconstruct full turbulent fields from a handful of sensors, and tell you where the sensors should go.</p>
     <ul><li>Diff-SPORT, Nature Communications 2026 (<a href="https://arxiv.org/abs/2506.00214">arXiv</a>, <a href="https://github.com/VinuesaLAB-AI/Diff-SPORT">code</a>)</li><li>CTR Summer Program 2024, Stanford</li><li>Information-theoretic feature selection for spatial data, ESANN 2026</li></ul></div>
-  <div class="shelf"><h3>Generative flow control</h3><p>Moving reward information out of the RL policy and into generative-model inference.</p>
-    <ul><li>Policy-DRIFT, NeurIPS 2026 (<a href="https://arxiv.org/abs/2605.14022">arXiv</a>): 49% drag reduction in channel DNS at 37x less actuation energy than DRL</li><li>Deep RL for uniform cooling in quenching, IJNMHFF 2024</li></ul></div>
-  <div class="shelf"><h3>Latent foundation models</h3><p>Compact, explicit latent representations of parametrized flows, with decoders that keep the fluctuations and predictors that generalize to unseen parameters.</p>
-    <ul><li>AeroJEPA, in NVIDIA PhysicsNeMo (<a href="https://arxiv.org/abs/2605.05586">arXiv</a>)</li><li>Two-stage Reynolds-decomposition decoder for wire-coil heat-exchanger flows, Argonne 2026</li><li>Fast flow matching for surrogates, L4DC 2026 (<a href="https://arxiv.org/abs/2511.04641">arXiv</a>)</li><li>Film-cooling prediction with RTX; automotive JEPA with CoreWeave and PhysicsX</li></ul></div>
-  <div class="shelf"><h3>Agents for simulation</h3><p>LLM-agent systems that plan, run and analyze simulations on top of the latent models.</p>
+<div class="shelf"><button type="button" class="plate zoom" data-title="Policy-DRIFT" data-full="assets/img/fig-policydrift-full.webp" aria-label="Enlarge figure: Policy-DRIFT steers flow states towards higher drag reduction at lower actuation energy"><img src="assets/img/fig-policydrift-main.webp" width="1600" height="899" alt="Policy-DRIFT steers flow states towards higher drag reduction at lower actuation energy"></button><h3>Generative flow control</h3><p class="sub">Policy-DRIFT</p><p>Moving reward information out of the RL policy and into generative-model inference.</p>
+    <ul><li>Policy-DRIFT, NeurIPS 2026 (<a href="https://arxiv.org/abs/2605.14022">arXiv</a>): 49% drag reduction in channel DNS at 37x less actuation energy than DRL</li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom bleed" data-title="AeroJEPA" aria-label="Enlarge figure: Air speed over an aircraft in high-lift configuration, predicted by AeroJEPA"><img src="assets/img/fig-aerojepa-aircraft.webp" width="685" height="591" alt="Air speed over an aircraft in high-lift configuration, predicted by AeroJEPA"></button><h3>Generative generalizing models</h3><p class="sub">AeroJEPA, 3D aerodynamics</p><p>A joint-embedding predictive architecture for steady 3D aerodynamic fields. More accurate than three baselines on high-lift geometries with over 10 million surface points.</p><ul><li>In NVIDIA PhysicsNeMo (<a href="https://arxiv.org/abs/2605.05586">arXiv</a>)</li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom bleed mid" data-title="Argonne, heat-exchanger flows" aria-label="Enlarge figure: Vortices in a wire-coil channel, from a NekRS simulation"><img src="assets/img/fig-wirecoil-vortices.webp" width="1503" height="845" alt="Vortices in a wire-coil channel, from a NekRS simulation"></button><h3>Generative generalizing models</h3><p class="sub">Argonne, heat-exchanger flows</p><p>A two-stage Reynolds-decomposition decoder that recovers the turbulent fluctuations a plain autoencoder loses, with a latent predictor for unseen parameters.</p><ul><li>NekRS simulations of wire-coil inserts over Re 2500 to 15500, Argonne 2026</li></ul></div>
+<div class="shelf wide"><button type="button" class="plate zoom" data-title="Latent foundation models" aria-label="Enlarge figure: Model diagram: cars, aircraft, bluff bodies and submarines map to one torus, and a predictor gives the flow latent"><img src="assets/img/fig-geometries-model.webp" width="2200" height="812" alt="Model diagram: cars, aircraft, bluff bodies and submarines map to one torus, and a predictor gives the flow latent"></button><h3>Latent foundation models</h3><p class="sub">Complex geometries, with CoreWeave and PhysicsX</p><p>One JEPA latent foundation model for cars, bluff bodies, aircraft and submarines, trained on public datasets.</p><ul><li>CoreWeave grant of about 41,000 A100 GPU-hours</li><li>Film-cooling prediction with RTX</li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom" data-title="Fast flow matching" aria-label="Enlarge figure: Rayleigh-Taylor instability over time: simulation above, flow matching below"><img src="assets/img/fig-flowmatching-3d.webp" width="1600" height="556" alt="Rayleigh-Taylor instability over time: simulation above, flow matching below"></button><h3>Fast generative surrogates</h3><p class="sub">Flow matching, L4DC 2026</p><p>Probabilistic surrogates that roll a partially observed flow forward in time, comparing flow matching with faster distilled variants.</p><ul><li>Learning for Dynamics &amp; Control 2026 (<a href="https://arxiv.org/abs/2511.04641">arXiv</a>)</li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom" data-title="Agentic exploration of PDE spaces" aria-label="Enlarge figure: Agent system: planner, analyst, critic and writer around a latent foundation model"><img src="assets/img/fig-agents.webp" width="1800" height="900" alt="Agent system: planner, analyst, critic and writer around a latent foundation model"></button><h3>Agents for simulation</h3><p class="sub">Agentic exploration of PDE spaces</p><p>LLM-agent systems that plan, run and analyze simulations on top of the latent models.</p>
     <ul><li>Agentic exploration of PDE spaces (<a href="https://arxiv.org/abs/2604.09584">arXiv</a>): 1,600+ configurations, non-obvious scaling laws recovered</li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom" data-title="Reinforcement learning for cooling" data-full="assets/img/fig-quench-full.webp" data-credit="Hachem, Vishwasrao et al. (2024), author manuscript, hal-04750779." aria-label="Enlarge figure: A toothed metal part cooling in a quench tank, 10, 20 and 30 seconds after it goes in"><img src="assets/img/fig-quench-teeth.webp" width="904" height="473" alt="A toothed metal part cooling in a quench tank, 10, 20 and 30 seconds after it goes in"></button><p class="credit">Hachem, Vishwasrao et al. (2024), author manuscript, hal-04750779.</p><h3>Reinforcement learning for cooling</h3><p class="sub">CEMEF, Mines Paris PSL</p><p>Deep reinforcement learning that finds the angle at which to quench a hot part, so that even a complex shape cools evenly.</p><ul><li>Int. J. Numer. Methods Heat &amp; Fluid Flow, 2024 <a href="https://doi.org/10.1108/HFF-11-2023-0713">doi:10.1108/HFF-11-2023-0713</a></li></ul></div>
+<div class="shelf"><button type="button" class="plate zoom bleed rig" data-title="Pitching flexible panels" data-full="assets/img/fig-rig-both.webp" aria-label="Enlarge figure: The test rig: a servo-driven flexible panel in a water tank, with the laser and the high-speed camera"><img src="assets/img/fig-rig.webp" width="1280" height="960" alt="The test rig: a servo-driven flexible panel in a water tank, with the laser and the high-speed camera"></button><h3>Fluid-structure experiments</h3><p class="sub">Pitching flexible panels</p><p>How flexibility changes the thrust of a panel pitching in still water, from PIV, force measurement and high-speed imaging on a rig I designed and built.</p><ul><li>Journal of Fluid Mechanics, 922, 2021 <a href="https://doi.org/10.1017/jfm.2021.494">doi:10.1017/jfm.2021.494</a></li></ul></div>
 </div>
 <h2>Tools</h2>
 <p class="muted">Nek5000 and NekRS, OpenFOAM, Cimlib, Basilisk; PyTorch and NVIDIA PhysicsNeMo; diffusion (EDM), flow matching, VAEs, JEPA, deep RL, LLM agents; multi-GPU training on HPC clusters in the EU and the US.</p>
