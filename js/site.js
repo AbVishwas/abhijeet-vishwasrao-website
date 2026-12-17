@@ -56,7 +56,7 @@
         var y=it.sort.slice(0,4);
         if(y!==lastYear){html+=(lastYear?'</div></section>':'')+'<section class="tl-year"><h3 class="year-mark"><span>'+y+'</span></h3><div class="tl-set">';lastYear=y;}
         // the card is a headline; the paper's name, people, text and figure open on hover, tap or Enter
-        var more=(it.full?'<p class="full">'+esc(it.full)+'</p><p class="org">'+esc(it.venue)+'</p>':'')+(it.org?'<p class="org">'+esc(it.org)+'</p>':'')+(it.text?'<p>'+esc(it.text)+'</p>':'')+(it.img&&it.level!==1?figure(it):'');
+        var more=(it.full?'<p class="full">'+esc(it.full)+'</p><p class="org">'+esc(it.venue)+'</p>':'')+(it.org?'<p class="org">'+esc(it.org)+'</p>':'')+(it.text?'<p>'+esc(it.text)+'</p>':'')+(it.img&&it.level!==1?figure(it):'')+(it.photo?figure(it.photo):'');
         // level 1: figure on one side of the spine, headline on the other; level 3: one line and a small logo; details open on demand
         var side=it.level===1?(k++%2?'flip':''):(s++%2?'left':'right');
         html+='<article class="tl-item '+'l'+(it.level||2)+' '+side+'"><div class="tl-dot" aria-hidden="true"></div>'+(it.level===1&&it.img?figure(it):'')+'<div class="tl-card'+(more?' has-more':'')+'">'+(it.level?bare(it):plate(it))
