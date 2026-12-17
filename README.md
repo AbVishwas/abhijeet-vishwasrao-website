@@ -13,7 +13,7 @@ Personal website, served by GitHub Pages from `main` (root). Plain HTML, CSS and
   `photo` (an extra picture, such as the NeurIPS one)
 - `assets/img/portrait.jpg` the round portrait in the sidebar of all four pages (400 x 400)
 - Cache busting: the pages load `css/style.css?v=N` and `js/site.js?v=N`. GitHub Pages caches for 10 minutes and browsers longer; bump N
-  in all four pages whenever the CSS or JS changes (`sed -i 's/?v=28/?v=29/' *.html`).
+  in all four pages whenever the CSS or JS changes (`sed -i 's/?v=32/?v=33/' *.html`).
 - `assets/logo/dark/` versions of the logos for the black theme (dark lettering turned white, paper removed), used by the one-line timeline
   entries, the highlights and the moving line of collaborators at the foot of `research.html`. A new logo there needs both versions
   (`DARK` / `ASIS` in `js/site.js` say which files have one)
